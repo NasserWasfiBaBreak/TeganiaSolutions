@@ -104,9 +104,9 @@
     const sweep = (t) => {
       if (userTouched) return;
       const p = Math.max(0, Math.min(1, (t - start) / dur));
-      // 50 → 78 → 28 → 50
-      const v = 50 + Math.sin(p * Math.PI * 2) * 26 * (1 - p * 0.15);
-      setPos(p >= 1 ? 50 : v);
+      // Code covers the left side up to the handle, so 30% leaves 70% showing the finished design: 30 → 48 → 12 → 30
+      const v = 30 + Math.sin(p * Math.PI * 2) * 18 * (1 - p * 0.15);
+      setPos(p >= 1 ? 30 : v);
       if (p < 1) requestAnimationFrame(sweep);
     };
     requestAnimationFrame(sweep);
@@ -116,22 +116,10 @@
   $$(".service").forEach((item) => {
     const btn = $(".service__row", item);
     btn.addEventListener("click", () => {
+      // Panels open independently, so visitors can compare services
       const open = !item.classList.contains("is-open");
-      $$(".service.is-open").forEach((o) => {
-        o.classList.remove("is-open");
-        $(".service__row", o).setAttribute("aria-expanded", "false");
-      });
       item.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", String(open));
-    });
-  });
-
-  /* ---------- Spotlight cards ---------- */
-  $$(".spot").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
   });
 
@@ -151,30 +139,25 @@
     });
   }
 
-  /* ---------- Magnetic buttons ---------- */
-  if (finePointer && !reduceMotion) {
-    $$(".magnetic").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        el.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-    });
-  }
-
   /* ---------- Contact form ---------- */
   const form = $("#contact-form");
   const status = $(".form__status", form);
   // Address used for the "email us directly" fallback link
   const TO = "nasser@tegania.com";
   // Enquiries are delivered by FormSubmit (formsubmit.co) to nasser@tegania.com.
-  // FORM_ID: paste the random alias from FormSubmit's activation email here (e.g. "a1b2c3d4e5...")
-  // so the address isn't used in the form endpoint. Until then it falls back to the address.
-  const FORM_ID = "nasser@tegania.com";
+  // LAUNCH STEP: after activating the form on tegania.com, FormSubmit emails a random alias
+  // (e.g. "a1b2c3d4e5f6..."). Paste it into FORM_ALIAS so the real address isn't exposed in
+  // the page and harvested by spammers. Until then the address itself is used.
+  const FORM_ALIAS = "";
+  const FORM_ID = FORM_ALIAS || TO;
   const ENDPOINT = `https://formsubmit.co/ajax/${FORM_ID}`;
   const submitBtn = $('button[type="submit"]', form);
+  // Spam: FormSubmit's captcha page can't be used with this in-page (AJAX) form, so bots are
+  // filtered here instead — the hidden honeypot field, plus a minimum time on the page.
+  const loadedAt = Date.now();
+  const MIN_FILL_MS = 2500;
+  const fallbackHTML = (subject, body, lead) =>
+    `${lead} <a href="mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}" style="text-decoration:underline">Send it by email instead</a> (we've filled it in for you), or write to <strong class="form__addr">${TO}</strong>.`;
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -215,8 +198,13 @@
     ].join("\n");
     const subject = `New project enquiry — ${data.get("name")}`;
 
-    // Honeypot: real people never see or fill this field
-    if (data.get("_honey")) return;
+    // Honeypot / too-fast submit: almost always a bot. A real person whose browser autofilled the
+    // hidden field still gets a way through: the pre-filled email link (bots don't click it).
+    if (data.get("_honey") || Date.now() - loadedAt < MIN_FILL_MS) {
+      status.className = "form__status is-err";
+      status.innerHTML = fallbackHTML(subject, body, "We couldn't send that from this page.");
+      return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.querySelector("span").textContent = "Sending…";
@@ -251,7 +239,7 @@
     } catch (err) {
       // Network or service problem: fall back to the visitor's email app so the lead isn't lost
       status.className = "form__status is-err";
-      status.innerHTML = `Your message couldn't be sent from this page. <a href="mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}" style="text-decoration:underline">Send it by email instead</a>; we've filled it in for you.`;
+      status.innerHTML = fallbackHTML(subject, body, "Your message couldn't be sent from this page.");
     } finally {
       submitBtn.disabled = false;
       submitBtn.querySelector("span").textContent = "Send enquiry";
