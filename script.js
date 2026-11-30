@@ -1,5 +1,8 @@
 /* Tegania Solutions — interactions */
 (() => {
+  // Tells the inline head script that JS is running, so scroll-reveal content may stay hidden until animated in
+  window.__tegania = true;
+  document.documentElement.classList.add("js");
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -176,17 +179,28 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const required = ["name", "email", "message"];
+    // Each required field gets its own message next to it (not just a red line)
+    const checks = {
+      name: (v) => (v.trim() ? "" : "Please add your name."),
+      email: (v) =>
+        !v.trim() ? "Please add your email so we can reply."
+        : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "That email looks incomplete. Check for a typo?",
+      message: (v) => (v.trim() ? "" : "Please tell us a little about your project."),
+    };
     let firstBad = null;
-    required.forEach((n) => {
+    let badCount = 0;
+    Object.entries(checks).forEach(([n, check]) => {
       const input = form.elements[n];
-      const ok = input.value.trim() && (n !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value));
-      input.closest(".field").classList.toggle("is-invalid", !ok);
-      if (!ok && !firstBad) firstBad = input;
+      const msg = check(input.value);
+      const field = input.closest(".field");
+      field.classList.toggle("is-invalid", !!msg);
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+      $(".field__err", field).textContent = msg;
+      if (msg) { badCount++; if (!firstBad) firstBad = input; }
     });
     if (firstBad) {
       status.className = "form__status is-err";
-      status.textContent = "Please fill in your name, a valid email and a short message.";
+      status.textContent = badCount > 1 ? `${badCount} fields need a quick look.` : "One field needs a quick look.";
       firstBad.focus();
       return;
     }
@@ -226,28 +240,32 @@
         }),
       });
       const json = await res.json().catch(() => ({}));
-      // First-ever submission: FormSubmit holds it and emails TO an activation link
-      if (/activat/i.test(json.message || "")) {
-        status.className = "form__status is-ok";
-        status.textContent = "Form not activated yet — FormSubmit has emailed an activation link to the site owner.";
-        return;
-      }
+      // Form not activated on this domain yet: FormSubmit holds the message and emails the owner an
+      // activation link. Treat it like a failure for the visitor so their enquiry still reaches us by email.
+      if (/activat/i.test(json.message || "")) throw new Error("not-activated");
       if (!res.ok || json.success === false || json.success === "false") throw new Error(json.message || res.status);
 
       form.reset();
       status.className = "form__status is-ok";
-      status.textContent = "Thank you! Your enquiry has been received — we'll be in touch as soon as possible.";
+      status.textContent = "Thank you! Your enquiry is on its way. We'll reply by email with next steps as soon as we can.";
     } catch (err) {
       // Network or service problem: fall back to the visitor's email app so the lead isn't lost
       status.className = "form__status is-err";
-      status.innerHTML = `Something went wrong sending your message. <a href="mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}" style="text-decoration:underline">Email us directly instead</a>.`;
+      status.innerHTML = `Your message couldn't be sent from this page. <a href="mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}" style="text-decoration:underline">Send it by email instead</a>; we've filled it in for you.`;
     } finally {
       submitBtn.disabled = false;
       submitBtn.querySelector("span").textContent = "Send enquiry";
     }
   });
   $$("input, textarea", form).forEach((el) =>
-    el.addEventListener("input", () => el.closest(".field")?.classList.remove("is-invalid"))
+    el.addEventListener("input", () => {
+      const field = el.closest(".field");
+      if (!field || !field.classList.contains("is-invalid")) return;
+      field.classList.remove("is-invalid");
+      el.setAttribute("aria-invalid", "false");
+      const err = $(".field__err", field);
+      if (err) err.textContent = "";
+    })
   );
 
   addEventListener("scroll", onScroll, { passive: true });
