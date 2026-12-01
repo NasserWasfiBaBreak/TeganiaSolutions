@@ -297,8 +297,8 @@ p, li { text-wrap: pretty; }
 .mock__pill { background: var(--ink); color: #fff; padding: .3em .9em; border-radius: 99px; }
 .mock__hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.4em; align-items: center; }
 .mock__hero small { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #c8341a; font-size: .85em; }
-.mock__hero h3 { font-size: 2.6em; letter-spacing: -0.04em; margin: .25em 0 .5em; line-height: .98; }
-.mock__hero h3 em { color: var(--accent); }
+.mock__hero .mock__h { font-weight: 600; font-size: 2.6em; letter-spacing: -0.04em; margin: .25em 0 .5em; line-height: .98; }
+.mock__hero .mock__h em { color: var(--accent); }
 .mock__btn { display: inline-block; background: var(--ink); color: #fff; padding: .6em 1.2em; border-radius: 99px; font-weight: 600; }
 .mock__art { position: relative; aspect-ratio: 1; border-radius: 12px; background: linear-gradient(160deg, #ffb59f, #ff4b2b); overflow: hidden; }
 .mock__art span { position: absolute; border-radius: 50%; background: rgba(255,255,255,.85); }
@@ -350,7 +350,7 @@ p, li { text-wrap: pretty; }
 .service__row:hover .service__icon { background: var(--accent); border-color: var(--accent); color: #fff; }
 .service.is-open .service__icon { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(180deg); }
 .service.is-open .service__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
-.service.is-open .service__name { color: var(--accent); }
+.service.is-open .service__name { color: var(--accent-text); }
 
 .service__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
 .service.is-open .service__panel { grid-template-rows: 1fr; }
@@ -447,12 +447,12 @@ p, li { text-wrap: pretty; }
 .next__steps b { color: var(--on-dark); font-weight: 600; }
 
 .form { display: grid; gap: 1.1rem; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.4rem); }
-.chips { border: 0; padding: 0; margin: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips { border: 0; padding: 0; margin: .2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips legend { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--on-dark-muted); margin-bottom: .9rem; padding: 0; }
 .chips label { cursor: pointer; }
 .chips input { position: absolute; opacity: 0; pointer-events: none; }
 .chips label > span {
-  display: inline-block; padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--line-dark); font-size: .92rem; font-weight: 500;
+  display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--line-dark); font-size: .92rem; font-weight: 500;
   transition: background .25s, border-color .25s, color .25s;
 }
 .chips label:hover span { border-color: var(--on-dark-muted); }
@@ -749,8 +749,8 @@ body::before { display: none; }                      /* paper grain */
 .wm__nav b { margin-right: auto; display: inline-flex; align-items: center; gap: .45em; color: inherit; font-size: 1.1em; }
 .wm__logo { width: 1em; height: 1em; border-radius: 50% 50% 50% 0; background: var(--brand); }
 .wm__cta { background: var(--brand); color: var(--brand-ink); padding: .35em 1em; border-radius: 99px; font-weight: 600; }
-.wm h4 { margin: .2em 0 .45em; font-size: 2.1em; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
-.wm h4 em { color: var(--brand); }
+.wm .wm__h { color: inherit; max-width: none; margin: .2em 0 .45em; font-size: 2.1em; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.wm .wm__h em { color: var(--brand); }
 .wm small { font-family: var(--mono); font-size: .82em; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
 .wm--clinic .wm__nav b { color: #1d1c1a; }
 
@@ -783,7 +783,7 @@ body::before { display: none; }                      /* paper grain */
 /* salon: soft, priced service menu */
 .wm--salon { --brand: #7a3b4e; background: #fbf5f2; }
 .wm--salon .wm__nav b { color: #2b1d22; }
-.wm--salon h4 em { font-family: var(--serif); font-weight: 400; }
+.wm--salon .wm__h em { font-family: var(--serif); font-weight: 400; }
 .wm__menu { display: grid; gap: .2em; margin-top: .2em; }
 .wm__menu i { display: flex; justify-content: space-between; gap: 1em; padding: .55em 0; border-bottom: 1px solid #ecdcd5; }
 .wm__menu b { font-weight: 600; }
@@ -844,3 +844,12 @@ body::before { display: none; }                      /* paper grain */
   .faq details p { padding-right: 0; }
   .marquee__label { padding-right: 2.75rem; font-size: .69rem; }
 }
+
+/* ---------- Round 3 ---------- */
+/* Closed service panels leave the accessibility tree once they finish closing */
+.js .service__panel { visibility: hidden; transition: grid-template-rows .6s var(--ease), visibility 0s linear .6s; }
+.js .service.is-open .service__panel { visibility: visible; transition: grid-template-rows .6s var(--ease), visibility 0s; }
+/* Without JS the accordion can't open, so show every panel */
+html:not(.js) .service__panel { grid-template-rows: 1fr; }
+/* One "Start a project" at a time: hide the nav button while the phone menu is open */
+.nav.menu-open .btn { visibility: hidden; }

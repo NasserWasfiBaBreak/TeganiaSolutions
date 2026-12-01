@@ -40,8 +40,9 @@
     updateProcess();
   };
 
+  // Watch every section (hero, FAQ and contact included) so the dot clears when the
+  // visitor is somewhere the nav has no link for, instead of sticking on the last one
   const links = $$(".nav__links a");
-  const sections = links.map((a) => $(a.getAttribute("href")));
   const sectionIO = new IntersectionObserver(
     (entries) => entries.forEach((e) => {
       if (e.isIntersecting) {
@@ -50,7 +51,7 @@
     }),
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  sections.forEach((s) => s && sectionIO.observe(s));
+  $$("main > section[id]").forEach((s) => sectionIO.observe(s));
 
   /* ---------- Mobile menu ---------- */
   const toggle = $(".nav__toggle");
@@ -59,6 +60,7 @@
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menu.hidden = !open;
+    nav.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
   };
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
@@ -198,9 +200,15 @@
     ].join("\n");
     const subject = `New project enquiry — ${data.get("name")}`;
 
-    // Honeypot / too-fast submit: almost always a bot. A real person whose browser autofilled the
+    // Too fast to be typed by hand: ask a real person to simply press Send again.
+    if (Date.now() - loadedAt < MIN_FILL_MS) {
+      status.className = "form__status is-err";
+      status.textContent = "That was quicker than our spam filter expects. Wait a couple of seconds and press Send again.";
+      return;
+    }
+    // Honeypot filled: almost always a bot. A real person whose browser autofilled the
     // hidden field still gets a way through: the pre-filled email link (bots don't click it).
-    if (data.get("_honey") || Date.now() - loadedAt < MIN_FILL_MS) {
+    if (data.get("_honey")) {
       status.className = "form__status is-err";
       status.innerHTML = fallbackHTML(subject, body, "We couldn't send that from this page.");
       return;
