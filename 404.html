@@ -1,50 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found — Tegania Solutions</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#f3f0e9" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#f0efe9" />
   <style>
-    /* Self-contained: this page can be served at any depth, so it avoids relative asset paths */
-    :root { --paper:#f3f0e9; --ink:#121110; --muted:#6d685f; --accent:#ff4b2b; }
+    /* Self-contained: this page can be served at any depth, so it avoids relative asset paths.
+       The font is tried at the domain root first, then at the GitHub Pages project path. */
+    @font-face {
+      font-family: "Public Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+      src: url("/assets/fonts/public-sans-latin.woff2") format("woff2"),
+           url("/TeganiaSolutions/assets/fonts/public-sans-latin.woff2") format("woff2");
+    }
+    :root { --ground:#f0efe9; --stock:#e5e4dd; --ink:#1c1a15; --muted:#57554e; --blue:#254b65; --green:#396647; --brick:#a74837; --marigold:#d9a746; --on-chip:#f6f4ee; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      background: var(--paper); color: var(--ink);
-      font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
-      display: grid; place-items: center; padding: 2rem 1rem; overflow: hidden; position: relative;
+      background: var(--ground); color: var(--ink);
+      font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+      display: grid; place-items: center; min-height: 100vh; padding: 2rem 16px;
     }
-    body::before {
-      content: ""; position: absolute; width: 70vmax; height: 70vmax; right: -25vmax; top: -30vmax;
-      background: radial-gradient(circle, rgba(255,75,43,.22), transparent 62%); pointer-events: none;
-    }
-    main { position: relative; max-width: 640px; display: grid; gap: 1.5rem; justify-items: start; }
-    .mark { width: 40px; height: 40px; fill: var(--ink); }
-    .label { font-family: "JetBrains Mono", monospace; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .big { font-size: clamp(6rem, 26vw, 13rem); font-weight: 700; letter-spacing: -.06em; line-height: .8; margin: 0; color: var(--ink); }
-    .big span { color: #f0401f; }
-    h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.04em; line-height: 1.02; margin: 0; font-weight: 600; }
-    h1 em { font-family: "Instrument Serif", serif; font-weight: 400; color: #f0401f; }
-    p { margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.55; max-width: 460px; }
-    a.btn { display: inline-flex; align-items: center; gap: .6rem; background: var(--ink); color: var(--paper); text-decoration: none;
-      padding: 1rem 1.5rem; border-radius: 999px; font-weight: 600; transition: background .3s; }
-    a.btn:hover, a.btn:focus-visible { background: var(--accent); color: var(--ink); }
-    a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    main { display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 6vw, 4rem); align-items: center; max-width: 760px; }
+    .strip { width: 150px; background: var(--stock); box-shadow: 0 16px 30px -18px rgba(28,26,21,.45); }
+    .strip__tab { height: 50px; position: relative; background: linear-gradient(180deg, #ebeae4, #e3e2da); border-radius: 14px 14px 0 0; }
+    .strip__tab::after { content: ""; position: absolute; left: 50%; top: 15px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #f7f6f1; box-shadow: inset 1px 2.5px 3px rgba(28,26,21,.5); }
+    .strip i { display: flex; flex-direction: column; justify-content: flex-end; height: 78px; margin-top: 3px; padding: 0 12px 10px; font-style: normal; font-size: .72rem; line-height: 1.2; color: var(--on-chip); }
+    .strip i:nth-of-type(1) { background: var(--blue); }
+    .strip i:nth-of-type(2) { background: color-mix(in srgb, var(--brick) 30%, var(--stock)); color: var(--ink); }
+    .strip i:nth-of-type(3) { background: var(--marigold); color: var(--ink); }
+    .copy { display: grid; gap: 1.2rem; justify-items: start; }
+    .code { font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+    p { margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.55; max-width: 440px; }
+    a.btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: 0 1.25rem; border-radius: 6px; background: var(--ink); color: var(--on-chip); text-decoration: none; font-weight: 600; }
+    a.btn:hover { background: #34322c; }
+    a.btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    a.btn svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 560px) { main { grid-template-columns: 1fr; } .strip { width: 120px; } }
   </style>
 </head>
 <body>
   <main>
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="9" rx="2"/><rect x="11.5" y="13" width="9" height="17" rx="2"/><circle cx="26" cy="25" r="3.2" fill="#ff4b2b"/></svg>
-    <p class="label">Error 404 — Page not found</p>
-    <p class="big" aria-hidden="true">4<span>0</span>4</p>
-    <h1>This page wasn't <em>designed</em> yet.</h1>
-    <p>The link may be broken or the page may have moved. Let's get you back somewhere useful.</p>
-    <a class="btn" id="home" href="/">Back to homepage →</a>
+    <div class="strip" aria-hidden="true">
+      <div class="strip__tab"></div>
+      <i>Logo &amp; Branding<br />TG-01</i>
+      <i>This page<br />TG-404</i>
+      <i>Care &amp; Growth<br />TG-04</i>
+    </div>
+    <div class="copy">
+      <p class="code">Error 404 · Page not found</p>
+      <h1>That chip isn't on the strip.</h1>
+      <p>The link may be broken or the page may have moved. Let's get you back somewhere useful.</p>
+      <a class="btn" id="home" href="/">Back to homepage <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
   </main>
   <script>
     // Works on github.io/TeganiaSolutions/ and on a custom domain root

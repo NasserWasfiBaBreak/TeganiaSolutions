@@ -10,8 +10,8 @@
     setTimeout(function () { if (!window.__tegania) document.documentElement.classList.remove("js"); }, 2500);
   </script>
   <title>Tegania Solutions — Design & Development Studio</title>
-  <meta name="description" content="Tegania Solutions is a Mississauga design and development studio for service businesses across Canada. Logos, websites, booking and online stores, designed and built by one team." />
-  <meta name="theme-color" content="#f3f0e9" />
+  <meta name="description" content="Tegania Solutions is a Mississauga design and development studio for service businesses across Canada. Logos, websites, booking and online stores, designed and built by the same person, for one fixed price." />
+  <meta name="theme-color" content="#f3efe8" />
   <meta name="author" content="Tegania Solutions" />
   <!-- Site URL: https://tegania.com/ (also used in sitemap.xml and robots.txt) -->
   <link rel="canonical" href="https://tegania.com/" />
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tegania Solutions" />
   <meta property="og:title" content="Tegania Solutions — Design & Development Studio" />
-  <meta property="og:description" content="A Mississauga design and development studio for service businesses across Canada. Designed and built by one team." />
+  <meta property="og:description" content="A Mississauga design and development studio for service businesses across Canada. We design it. We build it. Exactly as you picked it." />
   <meta property="og:url" content="https://tegania.com/" />
   <meta property="og:image" content="https://tegania.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -60,403 +60,333 @@
     "knowsAbout": ["Brand identity", "Graphic design", "Web design", "Web development", "Online booking", "E-commerce"]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Tegania Solutions — home">
-      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2" y="2" width="28" height="9" rx="2" />
-        <rect x="11.5" y="13" width="9" height="17" rx="2" />
-        <circle cx="26" cy="25" r="3.2" class="brand__dot" />
-      </svg>
-      <span class="brand__name">Tegania<span class="brand__sub">Solutions</span></span>
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#approach">Approach</a>
-      <a href="#process">Process</a>
-      <a href="#studio">Studio</a>
-    </nav>
-    <a class="btn btn--sm btn--ink" href="#contact"><span>Start a project</span></a>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span>
-    </button>
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Tegania Solutions — home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="9" rx="2" />
+          <rect x="11.5" y="13" width="9" height="17" rx="2" />
+        </svg>
+        <span class="brand__name">Tegania</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn--ink btn--sm nav__cta" href="#contact">Start a project</a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="Mobile">
       <a href="#services">Services</a>
       <a href="#work">Work</a>
-      <a href="#approach">Approach</a>
       <a href="#process">Process</a>
       <a href="#studio">Studio</a>
-      <a href="#contact" class="accent">Start a project →</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="is-cta">Start a project</a>
     </nav>
   </div>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="hero__copy">
-        <p class="eyebrow reveal">
-          <svg class="eyebrow__pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-7.8A4.5 4.5 0 0 0 3.5 6.7c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.6" r="1.6"/></svg>
-          Mississauga, ON · Serving all of Canada
-        </p>
-        <h1 class="hero__title">
-          <span class="line reveal">We design it.</span>
-          <span class="line reveal">We <em>build</em> it.</span>
-          <span class="line reveal muted">You grow with it.</span>
-        </h1>
-        <p class="hero__lede reveal">
-          A design &amp; development studio for service businesses: clinics, trades, firms and
-          local shops. Your logo, your website and the booking or ordering behind it, made by one team.
-        </p>
-        <div class="hero__cta reveal">
-          <a class="btn btn--accent" href="#contact"><span>Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" href="#services"><span>See what we do</span></a>
+    <!-- ============ HERO: the swatch strip ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__head">
+        <h1 class="hero__title" id="hero-title">We design it. We build it.<br /> Exactly as you picked it.</h1>
+        <p class="hero__sub">Logos, websites, booking and online stores for local businesses.<br /> Mississauga, ON · Serving all of Canada.</p>
+      </div>
+
+      <!-- Paint-chip strip: each chip is a service. Picking one pulls it out and shows what gets built. -->
+      <div class="swatch" data-pick="1">
+        <div class="swatch__tab" aria-hidden="true"><span class="swatch__hole"></span></div>
+        <div class="swatch__chips" role="group" aria-label="Services. Pick one to see what gets built">
+          <button type="button" class="chip chip--blue" data-i="0" data-value="Logo & branding" aria-pressed="false"><span class="chip__name">Logo &amp; Branding</span><span class="chip__code">TG-01</span></button>
+          <button type="button" class="chip chip--green" data-i="1" data-value="A new website" aria-pressed="true"><span class="chip__name">New Websites</span><span class="chip__code">TG-02</span></button>
+          <button type="button" class="chip chip--brick" data-i="2" data-value="Booking or online store" aria-pressed="false"><span class="chip__name">Booking &amp; Online Stores</span><span class="chip__code">TG-03</span></button>
+          <button type="button" class="chip chip--marigold" data-i="3" data-value="Care & updates" aria-pressed="false"><span class="chip__name">Care &amp; Growth</span><span class="chip__code">TG-04</span></button>
+        </div>
+
+        <!-- The pulled-out chip and the finished result beside it (illustrative, concept business) -->
+        <div class="pulled" aria-hidden="true">
+          <span class="chip__name" data-pulled-name>New Websites</span><span class="chip__code" data-pulled-code>TG-02</span>
+        </div>
+        <div class="result" aria-hidden="true">
+          <div class="result__view" data-view="0">
+            <span class="r-bar">creeksidephysio.ca</span>
+            <span class="r-mark">CP</span>
+            <b class="r-title">Creekside Physio</b>
+            <span class="r-line">Logo · colours · cards</span>
+          </div>
+          <div class="result__view is-on" data-view="1">
+            <span class="r-bar">creeksidephysio.ca</span>
+            <span class="r-nav"><b>Creekside Physio</b><i></i></span>
+            <b class="r-title">Move better, sooner.</b>
+            <span class="r-line">Book an appointment</span>
+          </div>
+          <div class="result__view" data-view="2">
+            <span class="r-bar">creeksidephysio.ca/book</span>
+            <b class="r-title">Book a visit</b>
+            <span class="r-slots"><i>9:00</i><i class="on">10:30</i><i>1:15</i></span>
+            <span class="r-line">Confirm Tue 10:30</span>
+          </div>
+          <div class="result__view" data-view="3">
+            <span class="r-bar">creeksidephysio.ca</span>
+            <b class="r-title">Care plan</b>
+            <span class="r-line"><svg class="icon-inline" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg> Updates done<br /><svg class="icon-inline" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg> Backups on</span>
+          </div>
         </div>
       </div>
 
-      <!-- Design ↔ Code reveal -->
-      <figure class="split reveal" id="split" aria-label="Drag to compare the design and the code behind it">
-        <div class="split__layer split__design" aria-hidden="true">
-          <div class="mock">
-            <div class="mock__bar"><i></i><i></i><i></i><span>yourclinic.ca</span></div>
-            <div class="mock__body">
-              <div class="mock__nav"><b><i class="mock__logo"></i>Creekside Physio</b><span>Services</span><span>Team</span><span class="mock__pill">Book now</span></div>
-              <div class="mock__hero">
-                <div>
-                  <small>Physiotherapy · Mississauga</small>
-                  <p class="mock__h">Move better, <em>sooner</em>.</p>
-                  <span class="mock__btn">Book an appointment →</span>
-                </div>
-                <div class="mock__art"><span></span><span></span><span></span></div>
-              </div>
-              <div class="mock__row">
-                <span><b>Mon–Sat</b>Evening slots</span>
-                <span><b>Direct billing</b>Most insurers</span>
-                <span><b>Same week</b>New patients</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="split__layer split__code" aria-hidden="true">
-          <pre><code><span class="c">&lt;!-- hero.html --&gt;</span>
-<span class="t">&lt;section</span> <span class="a">class</span>=<span class="s">"hero"</span><span class="t">&gt;</span>
-  <span class="t">&lt;small&gt;</span>Physiotherapy · Mississauga<span class="t">&lt;/small&gt;</span>
-  <span class="t">&lt;h1&gt;</span>Move better, <span class="t">&lt;em&gt;</span>sooner<span class="t">&lt;/em&gt;</span>.<span class="t">&lt;/h1&gt;</span>
-  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"/book"</span><span class="t">&gt;</span>Book an appointment →<span class="t">&lt;/a&gt;</span>
-<span class="t">&lt;/section&gt;</span>
-
-<span class="c">/* hero.css */</span>
-<span class="k">.hero</span> {
-  <span class="a">display</span>: grid;
-  <span class="a">grid-template-columns</span>: <span class="s">1.2fr 1fr</span>;
-  <span class="a">gap</span>: <span class="s">clamp(1rem, 4vw, 3rem)</span>;
-}
-<span class="k">.hero h1 em</span> {
-  <span class="a">font-family</span>: <span class="s">var(--serif)</span>;
-  <span class="a">color</span>: <span class="s">var(--accent)</span>;
-}</code></pre>
-        </div>
-        <div class="split__handle" aria-hidden="true">
-          <span class="split__knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-        </div>
-        <span class="split__tag split__tag--l" aria-hidden="true">Code</span>
-        <span class="split__tag split__tag--r" aria-hidden="true">Design</span>
-        <input class="split__range" type="range" min="0" max="100" value="30" aria-label="Reveal amount between code and design" />
-        <figcaption class="sr-only">An interface shown half as finished design and half as the code that builds it.</figcaption>
-      </figure>
+      <!-- Quick start: the first step of the enquiry, finished in the contact form below -->
+      <form class="quick" id="quick-form" novalidate>
+        <fieldset class="quick__needs">
+          <legend class="quick__title">What do you need?</legend>
+          <label class="tick"><input type="checkbox" name="interest" value="Logo & branding" /><span>Logo &amp; Branding</span></label>
+          <label class="tick"><input type="checkbox" name="interest" value="A new website" /><span>New Websites</span></label>
+          <label class="tick"><input type="checkbox" name="interest" value="Booking or online store" /><span>Booking &amp; Online Stores</span></label>
+          <label class="tick"><input type="checkbox" name="interest" value="Care & updates" /><span>Care &amp; Growth</span></label>
+        </fieldset>
+        <label class="sr-only" for="q-email">Email</label>
+        <input class="quick__email" id="q-email" name="email" type="email" placeholder="Email" autocomplete="email" />
+        <button class="btn btn--ink btn--block" type="submit">Start a project</button>
+      </form>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <span class="marquee__label">Built for</span>
-      <div class="marquee__track">
-        <span>Clinics</span><i>✦</i><span>Contractors</span><i>✦</i><span>Law &amp; accounting firms</span><i>✦</i><span>Salons &amp; spas</span><i>✦</i><span>Restaurants</span><i>✦</i><span>Home services</span><i>✦</i><span>Local shops</span><i>✦</i>
-        <span>Clinics</span><i>✦</i><span>Contractors</span><i>✦</i><span>Law &amp; accounting firms</span><i>✦</i><span>Salons &amp; spas</span><i>✦</i><span>Restaurants</span><i>✦</i><span>Home services</span><i>✦</i><span>Local shops</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="section" id="services">
-      <header class="section__head">
-        <p class="label reveal">Services</p>
-        <h2 class="reveal">Everything your business needs to <em>look</em> right and <em>work</em> right online.</h2>
-      </header>
-
-      <ol class="services">
-        <li class="service reveal">
-          <button class="service__row" aria-expanded="false">
-            <span class="service__num">01</span>
-            <span class="service__title"><span class="service__name">Logo &amp; Branding</span><span class="service__lead">A logo and look people recognise and remember.</span></span>
-            <span class="service__tags">Logo · Identity · Print</span>
-            <span class="service__icon" aria-hidden="true"></span>
-          </button>
-          <div class="service__panel">
-            <div class="service__inner">
-              <p>A logo and look that make your business recognisable at a glance, and consistent everywhere: your sign, your business cards, your social posts and your website.</p>
-              <ul><li>Logo &amp; visual identity</li><li>Brand guidelines</li><li>Print, packaging &amp; signage</li><li>Social &amp; marketing graphics</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="service reveal">
-          <button class="service__row" aria-expanded="false">
-            <span class="service__num">02</span>
-            <span class="service__title"><span class="service__name">New Websites</span><span class="service__lead">A fast, clear site that gets people to call, book or visit.</span></span>
-            <span class="service__tags">Design · Build · Launch</span>
-            <span class="service__icon" aria-hidden="true"></span>
-          </button>
-          <div class="service__panel">
-            <div class="service__inner">
-              <p>Designed and built by the same team: a fast, clear website that tells people what you do and makes it easy to call, book or visit. Simple for you to update yourself.</p>
-              <ul><li>Page design, mobile first</li><li>Custom-built websites &amp; landing pages</li><li>Easy editing for your own content</li><li>Speed &amp; Google search foundations</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="service reveal">
-          <button class="service__row" aria-expanded="false">
-            <span class="service__num">03</span>
-            <span class="service__title"><span class="service__name">Booking &amp; Online Stores</span><span class="service__lead">Take appointments or sell online, right from your website.</span></span>
-            <span class="service__tags">Booking · Shops · Custom tools</span>
-            <span class="service__icon" aria-hidden="true"></span>
-          </button>
-          <div class="service__panel">
-            <div class="service__inner">
-              <p>When your website needs to do more: take appointments, sell online, or handle a process that is specific to how your business works.</p>
-              <ul><li>Online booking &amp; enquiry flows</li><li>Online stores</li><li>Custom web applications</li><li>Connecting the tools you already use</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="service reveal">
-          <button class="service__row" aria-expanded="false">
-            <span class="service__num">04</span>
-            <span class="service__title"><span class="service__name">Care &amp; Growth</span><span class="service__lead">Hosting, updates and help long after launch.</span></span>
-            <span class="service__tags">Hosting · Updates · Support</span>
-            <span class="service__icon" aria-hidden="true"></span>
-          </button>
-          <div class="service__panel">
-            <div class="service__inner">
-              <p>Launch is the beginning. We keep your site secure, up to date and improving, with design help whenever your business needs something new.</p>
-              <ul><li>Hosting, updates &amp; security</li><li>Visitor stats &amp; improvements</li><li>Content &amp; feature updates</li><li>Design help when you need it</li></ul>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ============ WORK (concept projects) ============ -->
-    <section class="section work" id="work">
-      <header class="section__head work__head">
-        <p class="label reveal">Work</p>
-        <h2 class="reveal">Concept sites for the businesses we <em>build</em> for.</h2>
-        <p class="work__note reveal">We're a new studio, so instead of borrowing logos we haven't earned, here are concept projects: the kind of site we'd make for a clinic, a contractor and a salon. The businesses are made up. The thinking behind them is real.</p>
-      </header>
-
-      <div class="work__grid">
-        <!-- Project 1: physio clinic (feature) -->
-        <article class="project project--feature reveal">
-          <div class="project__shot" aria-hidden="true">
-            <div class="wm wm--clinic">
-              <div class="wm__bar"><i></i><i></i><i></i><span>creeksidephysio.ca</span></div>
-              <div class="wm__nav"><b><i class="wm__logo"></i>Creekside Physio</b><span>Treatments</span><span>Team</span><span class="wm__cta">Book now</span></div>
-              <div class="wm__hero">
-                <div>
-                  <small>Physiotherapy · Mississauga</small>
-                  <p class="wm__h">Move better, <em>sooner</em>.</p>
-                  <p>Same-week appointments, direct billing to most insurers.</p>
-                </div>
-                <div class="wm__book">
-                  <b>Book a visit</b>
-                  <span class="wm__days"><i>Mon</i><i class="on">Tue</i><i>Wed</i><i>Thu</i></span>
-                  <span class="wm__slots"><i>9:00</i><i class="on">10:30</i><i>1:15</i><i>4:45</i><i>6:00</i><i>7:30</i></span>
-                  <span class="wm__go">Confirm 10:30 →</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project__info">
-            <p class="project__tag">Concept project</p>
-            <h3>Creekside Physio</h3>
-            <p class="project__type">Physiotherapy clinic · Mississauga</p>
-            <p>New patients should be able to book in under a minute, on their phone, without calling the front desk.</p>
-            <ul class="project__built">
-              <li>Online booking with live time slots</li>
-              <li>Treatment pages written for patients, not clinicians</li>
-              <li>Direct-billing and insurance answers up front</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Project 2: roofing contractor -->
-        <article class="project reveal">
-          <div class="project__shot" aria-hidden="true">
-            <div class="wm wm--roof">
-              <div class="wm__bar"><i></i><i></i><i></i><span>ridgelineroofing.ca</span></div>
-              <div class="wm__nav"><b><i class="wm__logo"></i>Ridgeline Roofing</b><span class="wm__cta">Get a quote</span></div>
-              <div class="wm__stack">
-                <small>Brampton · Mississauga · Oakville</small>
-                <p class="wm__h">Roofs done right, the first time.</p>
-                <span class="wm__form"><i>Postal code</i><i>Roof type</i><i class="go">Get my quote</i></span>
-                <span class="wm__gallery"><i></i><i></i><i></i></span>
-              </div>
-            </div>
-          </div>
-          <div class="project__info">
-            <p class="project__tag">Concept project</p>
-            <h3>Ridgeline Roofing</h3>
-            <p class="project__type">Roofing contractor · Peel Region</p>
-            <p>Turn "how much will this cost?" into a quote request, then let finished jobs do the convincing.</p>
-            <ul class="project__built">
-              <li>Two-step quote request form</li>
-              <li>Before-and-after project gallery</li>
-              <li>Service-area pages for local search</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Project 3: hair salon -->
-        <article class="project reveal">
-          <div class="project__shot" aria-hidden="true">
-            <div class="wm wm--salon">
-              <div class="wm__bar"><i></i><i></i><i></i><span>junipersalon.ca</span></div>
-              <div class="wm__nav"><b><i class="wm__logo"></i>Juniper Salon</b><span class="wm__cta">Book</span></div>
-              <div class="wm__stack">
-                <small>Hair · Colour · Care</small>
-                <p class="wm__h">Your chair is <em>ready</em>.</p>
-                <span class="wm__menu">
-                  <i><b>Cut &amp; style</b><u>$65</u></i>
-                  <i><b>Full colour</b><u>$140</u></i>
-                  <i><b>Balayage</b><u>$210</u></i>
-                </span>
-              </div>
-            </div>
-          </div>
-          <div class="project__info">
-            <p class="project__tag">Concept project</p>
-            <h3>Juniper Salon</h3>
-            <p class="project__type">Hair salon · Port Credit</p>
-            <p>A service menu with clear prices, so clients can pick a stylist and book without a phone call.</p>
-            <ul class="project__built">
-              <li>Service menu with prices and times</li>
-              <li>Book by stylist and service</li>
-              <li>Brand look: logo, colours, social templates</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ APPROACH (dark) ============ -->
-    <section class="section section--dark" id="approach">
-      <header class="section__head">
-        <p class="label reveal">Approach</p>
-        <h2 class="reveal">Most agencies hand off between designers and developers. <em>We don't.</em></h2>
-      </header>
-
-      <div class="principles">
-        <article class="principle reveal">
-          <span class="principle__glyph" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><circle cx="18" cy="24" r="12"/><circle cx="30" cy="24" r="12"/></svg>
-          </span>
-          <h3>One team, end to end</h3>
-          <p>The people who design your project are the people who build it. Nothing gets lost in translation.</p>
-        </article>
-        <article class="principle reveal">
-          <span class="principle__glyph" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M8 36 L20 22 L28 30 L40 12"/><path d="M32 12h8v8"/></svg>
-          </span>
-          <h3>Built to perform</h3>
-          <p>Every site is built to load fast, work for everyone, and be easy for Google to find. Included, not sold as extras.</p>
-        </article>
-        <article class="principle reveal">
-          <span class="principle__glyph" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="4"/><path d="M8 18h32M16 26h10M16 31h16"/></svg>
-          </span>
-          <h3>Clear, fixed quotes</h3>
-          <p>Scoped up front, priced up front. You'll know what you're getting and what it costs before we start.</p>
-        </article>
-        <article class="principle reveal">
-          <span class="principle__glyph" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M10 14h28v18H22l-8 6v-6h-4z"/></svg>
-          </span>
-          <h3>Direct communication</h3>
-          <p>No account-manager relay. You talk to the makers, with regular check-ins and a shared view of progress.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ PROCESS ============ -->
-    <section class="section" id="process">
-      <header class="section__head">
-        <p class="label reveal">Process</p>
-        <h2 class="reveal">A calm, clear path from <em>idea</em> to launch.</h2>
-      </header>
-
-      <div class="process">
-        <div class="process__rail" aria-hidden="true"><span class="process__fill"></span></div>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">01</span>
-            <div><h3>Discover</h3><p>We learn your business, audience and goals, then agree a clear scope, timeline and fixed quote.</p><span class="step__time">Week 1</span></div>
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="band" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 class="band__title" id="process-title">How it works</h2>
+        <ol class="how">
+          <li>
+            <h3><span class="how__n">1.</span> Talk it through</h3>
+            <p>We learn your business and goals, then agree a clear scope, a timeline and one fixed price.</p>
+            <span class="how__time">Week 1</span>
           </li>
-          <li class="step reveal">
-            <span class="step__num">02</span>
-            <div><h3>Design</h3><p>Moodboards, wireframes and polished visuals — shared early and refined with your feedback.</p><span class="step__time">Weeks 2–4</span></div>
+          <li>
+            <h3><span class="how__n">2.</span> Designed and built</h3>
+            <p>The same person designs your site and builds it. You review it on a live preview link as it takes shape.</p>
+            <span class="how__time">Weeks 2–7</span>
           </li>
-          <li class="step reveal">
-            <span class="step__num">03</span>
-            <div><h3>Build</h3><p>We develop, test across devices and tune for speed and accessibility. You review on a live preview link.</p><span class="step__time">Weeks 5–7</span></div>
+          <li>
+            <h3><span class="how__n">3.</span> Launch and care</h3>
+            <p>We go live, show you how to update it, and stay on hand to support and improve it.</p>
+            <span class="how__time">Ongoing</span>
           </li>
-          <li class="step reveal">
-            <span class="step__num">04</span>
-            <div><h3>Launch &amp; grow</h3><p>We go live, hand over training and stay on hand to support, measure and improve.</p><span class="step__time">Ongoing</span></div>
+        </ol>
+        <p class="band__note">These weeks are for a typical new website. Smaller jobs, like a logo or a refresh, move faster, and your quote always includes your own timeline.</p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES: the strip, opened up ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="head">
+          <h2 id="services-title">Four chips. Everything your business needs online.</h2>
+          <p>Pick one or pick them all. Each one is designed and built by the same person.</p>
+        </header>
+
+        <ol class="services">
+          <li class="service service--blue">
+            <button class="service__row" aria-expanded="false" aria-controls="svc-1">
+              <span class="service__swatch" aria-hidden="true"><span>TG-01</span></span>
+              <span class="service__title"><span class="service__name">Logo &amp; Branding</span><span class="service__lead">A logo and look people recognise and remember.</span></span>
+              <span class="service__tags">Logo · Identity · Print</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__panel" id="svc-1">
+              <div class="service__inner">
+                <p>A logo and look that make your business recognisable at a glance, and consistent everywhere: your sign, your business cards, your social posts and your website.</p>
+                <ul><li>Logo &amp; visual identity</li><li>Brand guidelines</li><li>Print, packaging &amp; signage</li><li>Social &amp; marketing graphics</li></ul>
+              </div>
+            </div>
+          </li>
+          <li class="service service--green">
+            <button class="service__row" aria-expanded="false" aria-controls="svc-2">
+              <span class="service__swatch" aria-hidden="true"><span>TG-02</span></span>
+              <span class="service__title"><span class="service__name">New Websites</span><span class="service__lead">A fast, clear site that gets people to call, book or visit.</span></span>
+              <span class="service__tags">Design · Build · Launch</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__panel" id="svc-2">
+              <div class="service__inner">
+                <p>Designed and built by the same person: a fast, clear website that tells people what you do and makes it easy to call, book or visit. Simple for you to update yourself.</p>
+                <ul><li>Page design, mobile first</li><li>Custom-built websites &amp; landing pages</li><li>Easy editing for your own content</li><li>Speed &amp; Google search foundations</li></ul>
+              </div>
+            </div>
+          </li>
+          <li class="service service--brick">
+            <button class="service__row" aria-expanded="false" aria-controls="svc-3">
+              <span class="service__swatch" aria-hidden="true"><span>TG-03</span></span>
+              <span class="service__title"><span class="service__name">Booking &amp; Online Stores</span><span class="service__lead">Take appointments or sell online, right from your website.</span></span>
+              <span class="service__tags">Booking · Shops · Custom tools</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__panel" id="svc-3">
+              <div class="service__inner">
+                <p>When your website needs to do more: take appointments, sell online, or handle a process that is specific to how your business works.</p>
+                <ul><li>Online booking &amp; enquiry flows</li><li>Online stores</li><li>Custom web applications</li><li>Connecting the tools you already use</li></ul>
+              </div>
+            </div>
+          </li>
+          <li class="service service--marigold">
+            <button class="service__row" aria-expanded="false" aria-controls="svc-4">
+              <span class="service__swatch" aria-hidden="true"><span>TG-04</span></span>
+              <span class="service__title"><span class="service__name">Care &amp; Growth</span><span class="service__lead">Hosting, updates and help long after launch.</span></span>
+              <span class="service__tags">Hosting · Updates · Support</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__panel" id="svc-4">
+              <div class="service__inner">
+                <p>Launch is the beginning. We keep your site secure, up to date and improving, with design help whenever your business needs something new.</p>
+                <ul><li>Hosting, updates &amp; security</li><li>Visitor stats &amp; improvements</li><li>Content &amp; feature updates</li><li>Design help when you need it</li></ul>
+              </div>
+            </div>
           </li>
         </ol>
       </div>
-      <p class="process__note reveal">These weeks are for a typical new website. Smaller jobs, like a logo or a refresh, move faster, and your quote always includes your own timeline.</p>
     </section>
 
-    <!-- ============ STUDIO ============ -->
-    <section class="section studio" id="studio">
-      <div class="studio__grid">
-        <div>
-          <p class="label reveal">Studio</p>
-          <h2 class="reveal">A local studio with a <em>simple</em> promise.</h2>
-        </div>
-        <div class="studio__text">
-          <p class="reveal">Every project gets our full attention, honest advice, and work we're proud to put our name on. Good design and solid engineering shouldn't live in separate rooms, so at Tegania they don't.</p>
-          <p class="reveal">We're based in Mississauga and work with businesses across Canada, in your time zone and in plain language. Launching something new, or outgrowing a site that no longer fits? We'd love to hear about it.</p>
+    <!-- ============ WORK (concept projects) ============ -->
+    <section class="section section--white" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="head">
+          <h2 id="work-title">Concept sites for the businesses we build for.</h2>
+          <p>We're a new studio, so instead of borrowing logos we haven't earned, here are concept projects: the kind of site we'd make for a clinic, a contractor and a salon. The businesses are made up. The thinking behind them is real.</p>
+        </header>
+
+        <div class="work__grid">
+          <!-- Project 1: physio clinic (feature) -->
+          <article class="project project--feature">
+            <div class="project__shot"><span class="project__stamp">Concept project</span><div aria-hidden="true">
+              <div class="wm wm--clinic">
+                <div class="wm__bar"><i></i><i></i><i></i><span>creeksidephysio.ca</span></div>
+                <div class="wm__nav"><b><i class="wm__logo"></i>Creekside Physio</b><span>Treatments</span><span>Team</span><span class="wm__cta">Book now</span></div>
+                <div class="wm__hero">
+                  <div>
+                    <p class="wm__h">Move better, <em>sooner</em>.</p>
+                    <p>Same-week appointments, direct billing to most insurers.</p>
+                  </div>
+                  <div class="wm__book">
+                    <b>Book a visit</b>
+                    <span class="wm__days"><i>Mon</i><i class="on">Tue</i><i>Wed</i><i>Thu</i></span>
+                    <span class="wm__slots"><i>9:00</i><i class="on">10:30</i><i>1:15</i><i>4:45</i><i>6:00</i><i>7:30</i></span>
+                    <span class="wm__go">Confirm 10:30 <svg class="icon-inline" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+            <div class="project__info">
+              <h3>Creekside Physio</h3>
+              <p class="project__type">Physiotherapy clinic · Mississauga</p>
+              <p>New patients should be able to book in under a minute, on their phone, without calling the front desk.</p>
+              <ul class="project__built">
+                <li>Online booking with live time slots</li>
+                <li>Treatment pages written for patients, not clinicians</li>
+                <li>Direct-billing and insurance answers up front</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 2: roofing contractor -->
+          <article class="project">
+            <div class="project__shot"><span class="project__stamp">Concept project</span><div aria-hidden="true">
+              <div class="wm wm--roof">
+                <div class="wm__bar"><i></i><i></i><i></i><span>ridgelineroofing.ca</span></div>
+                <div class="wm__nav"><b><i class="wm__logo"></i>Ridgeline Roofing</b><span class="wm__cta">Get a quote</span></div>
+                <div class="wm__stack">
+                  <p class="wm__h">Roofs done right, the first time.</p>
+                  <span class="wm__form"><i>Postal code</i><i>Roof type</i><i class="go">Get my quote</i></span>
+                  <span class="wm__gallery"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+            </div></div>
+            <div class="project__info">
+              <h3>Ridgeline Roofing</h3>
+              <p class="project__type">Roofing contractor · Peel Region</p>
+              <p>Turn "how much will this cost?" into a quote request, then let finished jobs do the convincing.</p>
+              <ul class="project__built">
+                <li>Two-step quote request form</li>
+                <li>Before-and-after project gallery</li>
+                <li>Service-area pages for local search</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 3: hair salon -->
+          <article class="project">
+            <div class="project__shot"><span class="project__stamp">Concept project</span><div aria-hidden="true">
+              <div class="wm wm--salon">
+                <div class="wm__bar"><i></i><i></i><i></i><span>junipersalon.ca</span></div>
+                <div class="wm__nav"><b><i class="wm__logo"></i>Juniper Salon</b><span class="wm__cta">Book</span></div>
+                <div class="wm__stack">
+                  <p class="wm__h">Your chair is <em>ready</em>.</p>
+                  <span class="wm__menu">
+                    <i><b>Cut &amp; style</b><u>$65</u></i>
+                    <i><b>Full colour</b><u>$140</u></i>
+                    <i><b>Balayage</b><u>$210</u></i>
+                  </span>
+                </div>
+              </div>
+            </div></div>
+            <div class="project__info">
+              <h3>Juniper Salon</h3>
+              <p class="project__type">Hair salon · Port Credit</p>
+              <p>A service menu with clear prices, so clients can pick a stylist and book without a phone call.</p>
+              <ul class="project__built">
+                <li>Service menu with prices and times</li>
+                <li>Book by stylist and service</li>
+                <li>Brand look: logo, colours, social templates</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <ul class="promises reveal" aria-label="What you can count on">
-        <li><b>Made by us</b><span>The same team designs and builds your site. Nothing is outsourced.</span></li>
-        <li><b>One fixed price</b><span>A quote in Canadian dollars, agreed before any work starts.</span></li>
-        <li><b>Works for everyone</b><span>Readable, fast and usable on any phone, including for people with disabilities.</span></li>
-        <li><b>Made for you</b><span>No templates. Your site is designed around your business.</span></li>
-      </ul>
+    <!-- ============ STUDIO: the promises as labelled chips ============ -->
+    <section class="section" id="studio" aria-labelledby="studio-title">
+      <div class="wrap">
+        <header class="head head--split">
+          <h2 id="studio-title">One maker. A simple promise.</h2>
+          <div class="head__text">
+            <p>Most agencies hand off between designers and developers. We don't. The person who designs your site is the person who builds it, so nothing gets lost in translation.</p>
+            <p>We're based in Mississauga and work with businesses across Canada, in your time zone and in plain language.</p>
+          </div>
+        </header>
+
+        <ul class="promises" aria-label="What you can count on">
+          <li class="promise"><span class="promise__code" aria-hidden="true">P-01</span><b>Made by us</b><span>The same person designs and builds your site. Nothing is outsourced.</span></li>
+          <li class="promise"><span class="promise__code" aria-hidden="true">P-02</span><b>One fixed price</b><span>A quote in Canadian dollars, agreed before any work starts. No surprises.</span></li>
+          <li class="promise"><span class="promise__code" aria-hidden="true">P-03</span><b>Talk to the maker</b><span>No account-manager relay. Regular check-ins and a live preview of progress.</span></li>
+          <li class="promise"><span class="promise__code" aria-hidden="true">P-04</span><b>Fast and findable</b><span>Built to load fast and be easy for Google to find. Included, not sold as extras.</span></li>
+          <li class="promise"><span class="promise__code" aria-hidden="true">P-05</span><b>Works for everyone</b><span>Readable, fast and usable on any phone, including for people with disabilities.</span></li>
+          <li class="promise"><span class="promise__code" aria-hidden="true">P-06</span><b>Made for you</b><span>No templates. Your site is designed around your business.</span></li>
+        </ul>
+      </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section faq" id="faq">
-      <div class="faq__grid">
-        <header>
-          <p class="label reveal">Questions</p>
-          <h2 class="reveal">Good things to <em>ask</em> before you start.</h2>
+    <section class="section section--white" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <header class="head">
+          <h2 id="faq-title">Good things to ask before you start.</h2>
         </header>
-        <div class="faq__list reveal">
+        <div class="faq__list">
           <details>
             <summary>How much does a website cost?</summary>
-            <p>Every project gets a fixed quote in Canadian dollars after a short conversation, so you only pay for what your business needs. If you have a rough budget in mind, pick it in the form below. It helps us suggest the right scope.</p>
+            <p>Every project gets one fixed quote in Canadian dollars after a short conversation, so you only pay for what your business needs. If you have a rough budget in mind, pick it in the form below. It helps us suggest the right scope.</p>
           </details>
           <details>
             <summary>How long does it take?</summary>
@@ -481,45 +411,45 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section section--dark contact" id="contact">
-      <div class="contact__grid">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
         <div class="contact__intro">
-          <p class="label reveal">Contact</p>
-          <h2 class="contact__title reveal">Have a project <em>in mind?</em></h2>
-          <p class="reveal">Tell us a little about it. No pressure, no jargon, and you don't need to know the technical words.</p>
+          <h2 id="contact-title">Have a project in mind?</h2>
+          <p>Tell us a little about it. No pressure, no jargon, and you don't need to know the technical words.</p>
 
-          <div class="next reveal">
+          <div class="next">
             <h3 class="next__title">What happens next</h3>
             <ol class="next__steps">
               <li><b>We reply</b> with a few questions, or suggest a short call to talk it through.</li>
-              <li><b>You get a fixed quote</b> in Canadian dollars, with what's included spelled out.</li>
+              <li><b>You get one fixed quote</b> in Canadian dollars, with what's included spelled out.</li>
               <li><b>Work starts</b> only once you're happy with the plan and the price.</li>
             </ol>
             <!-- TODO (owner): add typical starting prices here once decided, e.g.
                  <p class="next__price">Websites from CA$X · Logo &amp; branding from CA$Y</p> -->
           </div>
 
-          <div class="contact__direct reveal">
-            <a class="contact__mail" href="mailto:nasser@tegania.com">nasser@tegania.com<span aria-hidden="true">↗</span></a>
+          <div class="contact__direct">
+            <a class="contact__mail" href="mailto:nasser@tegania.com">nasser@tegania.com</a>
             <!-- TODO (owner): add a tap-to-call link if you want one, e.g.
                  <a class="contact__tel" href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a> -->
             <p class="contact__where">Mississauga, ON · Working with businesses across Canada</p>
           </div>
         </div>
 
-        <form class="form reveal" id="contact-form" novalidate>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__tab" aria-hidden="true"><span class="swatch__hole"></span></div>
           <div class="field">
-            <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required aria-describedby="f-name-err" />
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
             <label for="f-name">Your name</label>
             <p class="field__err" id="f-name-err"></p>
           </div>
           <div class="field">
-            <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required aria-describedby="f-email-err" />
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err" />
             <label for="f-email">Email address</label>
             <p class="field__err" id="f-email-err"></p>
           </div>
           <div class="field">
-            <textarea id="f-msg" name="message" rows="4" placeholder=" " required aria-describedby="f-msg-hint f-msg-err"></textarea>
+            <textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-hint f-msg-err"></textarea>
             <label for="f-msg">Tell us about your business and project</label>
             <p class="field__hint" id="f-msg-hint">For example: "Physio clinic in Oakville. Our site is outdated and we'd like online booking."</p>
             <p class="field__err" id="f-msg-err"></p>
@@ -527,10 +457,10 @@
 
           <fieldset class="chips">
             <legend>What do you need? <span>(optional, pick any)</span></legend>
-            <label><input type="checkbox" name="interest" value="Logo & branding" /><span>Logo &amp; branding</span></label>
-            <label><input type="checkbox" name="interest" value="A new website" /><span>A new website</span></label>
-            <label><input type="checkbox" name="interest" value="Booking or online store" /><span>Booking or online store</span></label>
-            <label><input type="checkbox" name="interest" value="Care & updates" /><span>Care &amp; updates</span></label>
+            <label><input type="checkbox" name="interest" value="Logo & branding" /><span>Logo &amp; Branding</span></label>
+            <label><input type="checkbox" name="interest" value="A new website" /><span>New Websites</span></label>
+            <label><input type="checkbox" name="interest" value="Booking or online store" /><span>Booking &amp; Online Stores</span></label>
+            <label><input type="checkbox" name="interest" value="Care & updates" /><span>Care &amp; Growth</span></label>
           </fieldset>
 
           <div class="field">
@@ -541,12 +471,12 @@
               <option>$10,000 – $25,000</option>
               <option>$25,000+</option>
             </select>
-            <label for="f-budget" class="is-static">Budget in CAD (optional)</label>
+            <label for="f-budget">Budget in CAD (optional)</label>
           </div>
 
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
 
-          <button class="btn btn--accent btn--block" type="submit"><span>Send enquiry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--ink btn--block" type="submit"><span>Send enquiry</span></button>
           <p class="form__status" role="status" aria-live="polite"></p>
           <p class="form__privacy">We only use your details to reply to your enquiry. No mailing lists, never shared or sold.</p>
         </form>
@@ -556,22 +486,21 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <p class="footer__word" aria-hidden="true">Tegania</p>
-    <div class="footer__row">
+    <div class="footer__strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap footer__row">
       <span>© <span id="year"></span> Tegania Solutions · Mississauga, ON</span>
       <nav aria-label="Footer">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
-        <a href="#approach">Approach</a>
         <a href="#process">Process</a>
         <a href="#studio">Studio</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="#top" class="footer__top">Back to top ↑</a>
+      <a href="#top" class="footer__top">Back to top <svg class="icon-inline" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
     </div>
   </footer>
 
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=13" defer></script>
 </body>
 </html>

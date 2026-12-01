@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Tegania Solutions",
+  "extensions": {
+    "colorMeta": {
+      "card-stock": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "oklch(95.1% 0.008 99)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403e",
+          "#5e5e5b",
+          "#7e7d7a",
+          "#9f9e9a",
+          "#c5c4bf",
+          "#efeeeb"
+        ]
+      },
+      "stock-gutter": {
+        "role": "neutral",
+        "displayName": "Stock Gutter",
+        "canonical": "oklch(91.8% 0.009 100)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403e",
+          "#5e5e5b",
+          "#7e7d79",
+          "#9f9f9a",
+          "#c5c4be",
+          "#efeeeb"
+        ]
+      },
+      "plain-band": {
+        "role": "neutral",
+        "displayName": "Plain Band",
+        "canonical": "oklch(98.2% 0.003 106)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#40403f",
+          "#5e5e5d",
+          "#7d7d7c",
+          "#9e9e9d",
+          "#c4c4c2",
+          "#eeeeed"
+        ]
+      },
+      "order-card": {
+        "role": "neutral",
+        "displayName": "Order Card",
+        "canonical": "oklch(96.4% 0.007 97)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403e",
+          "#5e5e5c",
+          "#7e7d7b",
+          "#9f9e9b",
+          "#c5c4c0",
+          "#efeeec"
+        ]
+      },
+      "field-paper": {
+        "role": "neutral",
+        "displayName": "Field Paper",
+        "canonical": "oklch(98.7% 0.004 106)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#40403f",
+          "#5e5e5c",
+          "#7d7d7c",
+          "#9e9e9d",
+          "#c4c4c2",
+          "#eeeeed"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Press Ink",
+        "canonical": "oklch(21.8% 0.010 89)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#26241f",
+          "#41403b",
+          "#5f5d59",
+          "#7f7d79",
+          "#9f9e9b",
+          "#c5c4c2",
+          "#efeeee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(31.7% 0.011 92)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#26241f",
+          "#42403a",
+          "#5f5d58",
+          "#7f7d78",
+          "#a09e9a",
+          "#c5c4c1",
+          "#efeeed"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(44.9% 0.011 94)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#25241f",
+          "#41403a",
+          "#605e57",
+          "#7f7d77",
+          "#a09e99",
+          "#c5c4bf",
+          "#efeeec"
+        ]
+      },
+      "on-chip": {
+        "role": "neutral",
+        "displayName": "On-Chip",
+        "canonical": "oklch(96.7% 0.008 91)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403e",
+          "#5e5d5b",
+          "#7e7d7a",
+          "#a09e9a",
+          "#c6c4bf",
+          "#efeeeb"
+        ]
+      },
+      "lake-blue": {
+        "role": "secondary",
+        "displayName": "Lake Blue",
+        "canonical": "oklch(39.7% 0.062 241)",
+        "tonalRamp": [
+          "#040c14",
+          "#06273b",
+          "#1f445c",
+          "#40627b",
+          "#638198",
+          "#88a2b6",
+          "#b2c7d8",
+          "#e8f0f6"
+        ]
+      },
+      "forest-green": {
+        "role": "secondary",
+        "displayName": "Forest Green",
+        "canonical": "oklch(46.8% 0.071 153)",
+        "tonalRamp": [
+          "#040e07",
+          "#0a2b17",
+          "#22492f",
+          "#3d694a",
+          "#61886c",
+          "#86a88f",
+          "#b0cdb7",
+          "#e7f2e9"
+        ]
+      },
+      "brick-red": {
+        "role": "secondary",
+        "displayName": "Brick Red",
+        "canonical": "oklch(52.3% 0.129 32)",
+        "tonalRamp": [
+          "#180503",
+          "#470a03",
+          "#6d2417",
+          "#963e2e",
+          "#b95f4f",
+          "#d78675",
+          "#f7b0a1",
+          "#ffe7e0"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "oklch(75.7% 0.127 81)",
+        "tonalRamp": [
+          "#100a03",
+          "#322000",
+          "#533b05",
+          "#775817",
+          "#9d762a",
+          "#c4963c",
+          "#ebbc65",
+          "#ffecc9"
+        ]
+      },
+      "error-brick": {
+        "role": "neutral",
+        "displayName": "Error Brick",
+        "canonical": "oklch(46.2% 0.119 32)",
+        "tonalRamp": [
+          "#190503",
+          "#470a02",
+          "#6d2418",
+          "#944031",
+          "#b26556",
+          "#cf8a7c",
+          "#efb4a7",
+          "#ffe8e3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The two-line hero promise. On desktop 40px on 48px at the 1376px comp, scaled by --u."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; contact runs one step larger."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service and project names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, 16px under 600px, held to 34-62ch."
+      },
+      "label": {
+        "displayName": "Printed Label",
+        "purpose": "Codes and the concept stamp, printed after the name like a paint-card legend."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 20px 40px -26px rgba(28,26,21,.45)",
+        "purpose": "Contact order card; quick-start card uses 0 10px 24px -16px rgba(28,26,21,.35)."
+      },
+      {
+        "name": "strip-lift",
+        "value": "0 16px 30px -18px rgba(28,26,21,.45)",
+        "purpose": "The chip strip; services list uses 0 18px 40px -28px rgba(28,26,21,.5)."
+      },
+      {
+        "name": "pulled-chip",
+        "value": "0 14px 22px -10px rgba(28,26,21,.55)",
+        "purpose": "The pulled chip and its result, the most lifted objects."
+      },
+      {
+        "name": "punched-hole",
+        "value": "inset 1px 2.5px 3px rgba(28,26,21,.5), 0 0 0 1px rgba(28,26,21,.1)",
+        "purpose": "The punched hole in the strip tab and the order card tab."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-card",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All movement: the pick, accordions, nav underline."
+      },
+      {
+        "name": "pick-slide",
+        "value": "top 0.55s ease-card",
+        "purpose": "The one authored moment: the pulled chip and result slide to the picked row."
+      },
+      {
+        "name": "result-crossfade",
+        "value": "opacity 0.35s",
+        "purpose": "The result's views swap as the pick changes."
+      },
+      {
+        "name": "panel-open",
+        "value": "grid-template-rows 0.5s ease-card",
+        "purpose": "Service row panels."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Hover and colour changes on buttons, chips and choice chips."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: .01ms",
+        "purpose": "All transitions cut under prefers-reduced-motion; no scroll reveals exist."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "comp",
+        "value": "1024px",
+        "purpose": "At and above: comp-scaled hero (--u = min(100vw,1600px)/1376)."
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "359px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The only call-to-action style: ink rounded rectangle.",
+      "html": "<button class=\"ds-btn-ink\">Start a project</button>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1.2rem;border-radius:6px;border:1px solid transparent;background:var(--ink,#1c1a15);color:var(--on-chip,#f6f4ee);font:500 1rem/1.2 var(--sans,'Public Sans',sans-serif);cursor:pointer;transition:background .2s,transform .2s var(--ease,ease)}.ds-btn-ink:hover{background:var(--ink-2,#34322c)}.ds-btn-ink:active{transform:translateY(1px)}.ds-btn-ink:focus-visible{outline:2px solid var(--blue,#254b65);outline-offset:3px}"
+    },
+    {
+      "name": "Chip Strip",
+      "kind": "custom",
+      "refersTo": "chip-blue",
+      "description": "Four square service chips on stock under a tab with a punched hole; the picked slot shows as a pale ghost.",
+      "html": "<div class=\"ds-strip\"><div class=\"ds-tab\"><span class=\"ds-hole\"></span></div><div class=\"ds-chips\"><button class=\"ds-chip\" style=\"--c:#254b65\"><span>Logo &amp; Branding</span><span class=\"ds-code\">TG-01</span></button><button class=\"ds-chip ds-ghost\" style=\"--c:#396647\" aria-pressed=\"true\"><span>New Websites</span><span class=\"ds-code\">TG-02</span></button><button class=\"ds-chip\" style=\"--c:#a74837\"><span>Booking &amp; Online Stores</span><span class=\"ds-code\">TG-03</span></button><button class=\"ds-chip ds-mari\" style=\"--c:#d9a746\"><span>Care &amp; Growth</span><span class=\"ds-code\">TG-04</span></button></div></div>",
+      "css": ".ds-strip{width:170px;font-family:var(--sans,'Public Sans',sans-serif)}.ds-tab{position:relative;height:54px;background:linear-gradient(180deg,#ebeae4,#e3e2da);border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 1px rgba(28,26,21,.06)}.ds-hole{position:absolute;left:50%;top:15px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#f7f6f1;box-shadow:inset 1px 2.5px 3px rgba(28,26,21,.5),0 0 0 1px rgba(28,26,21,.1)}.ds-chips{display:grid;grid-auto-rows:80px;gap:3px;background:#e5e4dd;box-shadow:0 16px 30px -18px rgba(28,26,21,.45)}.ds-chip{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 12px 12px;border:0;border-radius:0;background:var(--c);color:#f6f4ee;font:400 12px/1.15 'Public Sans',sans-serif;text-align:left;cursor:pointer;transition:filter .2s}.ds-chip:hover{filter:brightness(1.08)}.ds-chip:focus-visible{outline:2px solid #1c1a15;outline-offset:-4px}.ds-code{opacity:.85}.ds-mari{color:#1c1a15}.ds-ghost{background:color-mix(in srgb,var(--c) 55%,#e5e4dd);color:#1c1a15}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Field-paper input with the label above; ink ring on focus, brick on error.",
+      "html": "<label class=\"ds-field\"><span>Email address</span><input type=\"email\" placeholder=\"you@business.ca\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:.4rem;font-family:var(--sans,'Public Sans',sans-serif)}.ds-field span{font-size:.92rem;font-weight:600;color:#34322c}.ds-field input{min-height:48px;padding:.7rem .85rem;background:#fbfbf8;color:#1c1a15;border:1px solid #8f8d86;border-radius:4px;font:inherit;font-size:1rem}.ds-field input:hover{border-color:#57554e}.ds-field input:focus-visible,.ds-field input:focus{outline:none;border-color:#1c1a15;box-shadow:0 0 0 1px #1c1a15}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip-green",
+      "description": "Contact-form checkbox: a row with a small colour chip that goes full strength when checked.",
+      "html": "<label class=\"ds-choice\"><input type=\"checkbox\" checked><span style=\"--chip:#396647\">New Websites</span></label>",
+      "css": ".ds-choice{position:relative;display:block;cursor:pointer;font-family:var(--sans,'Public Sans',sans-serif)}.ds-choice input{position:absolute;opacity:0}.ds-choice span{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.5rem .75rem .5rem .5rem;background:#fbfbf8;border:1px solid rgba(28,26,21,.18);font-size:.95rem;font-weight:500;transition:background .2s,border-color .2s}.ds-choice span::before{content:'';width:22px;height:30px;background:color-mix(in srgb,var(--chip) 30%,#fbfbf8)}.ds-choice:hover span{border-color:#1c1a15}.ds-choice input:checked+span{background:#fff;border-color:#1c1a15;box-shadow:inset 0 0 0 1px #1c1a15}.ds-choice input:checked+span::before{background:var(--chip)}.ds-choice input:focus-visible+span{outline:2px solid #254b65;outline-offset:2px}"
+    },
+    {
+      "name": "Promise Tile",
+      "kind": "card",
+      "refersTo": "promise-tile",
+      "description": "Card-stock tile on stock with an 8px chip-colour top bar and a printed code at the bottom.",
+      "html": "<div class=\"ds-promises\"><div class=\"ds-promise\"><b>One fixed price</b><span>A quote in Canadian dollars, agreed before any work starts.</span><small>P-02</small></div></div>",
+      "css": ".ds-promises{padding:6px;background:#e5e4dd;max-width:320px}.ds-promise{display:flex;flex-direction:column;gap:.45rem;padding:1.4rem 1.4rem 1.6rem;background:#f0efe9;border-top:8px solid #396647;font-family:var(--sans,'Public Sans',sans-serif);color:#1c1a15}.ds-promise b{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}.ds-promise span{color:#57554e;font-size:.97rem;line-height:1.5}.ds-promise small{margin-top:.6rem;font-size:.72rem;font-weight:600;letter-spacing:.06em;color:#57554e}"
+    },
+    {
+      "name": "Order Card",
+      "kind": "card",
+      "refersTo": "order-card",
+      "description": "The contact form card: order-card paper, hairline border, soft resting shadow and a punched tab hole.",
+      "html": "<div class=\"ds-order\"><span class=\"ds-order-hole\"></span><b>What do you need?</b><p>Tick what you need and we reply by email.</p><button>Send enquiry</button></div>",
+      "css": ".ds-order{position:relative;display:grid;gap:1rem;max-width:340px;padding:2.6rem 2rem 2rem;background:#f4f3ee;border:1px solid rgba(28,26,21,.12);border-radius:8px;box-shadow:0 20px 40px -26px rgba(28,26,21,.45);font-family:var(--sans,'Public Sans',sans-serif);color:#1c1a15}.ds-order-hole{position:absolute;left:50%;top:10px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#f7f6f1;box-shadow:inset 1px 2.5px 3px rgba(28,26,21,.5),0 0 0 1px rgba(28,26,21,.1)}.ds-order b{font-size:1.2rem;font-weight:600}.ds-order p{margin:0;color:#57554e}.ds-order button{min-height:52px;border:0;border-radius:6px;background:#1c1a15;color:#f6f4ee;font:500 1.05rem 'Public Sans',sans-serif;cursor:pointer}.ds-order button:hover{background:#34322c}.ds-order button:focus-visible{outline:2px solid #254b65;outline-offset:3px}"
+    },
+    {
+      "name": "Concept Stamp",
+      "kind": "custom",
+      "refersTo": "concept-stamp",
+      "description": "Square card-stock label pinned bottom-left on every concept project shot.",
+      "html": "<div class=\"ds-shot\"><span class=\"ds-stamp\">Concept project</span></div>",
+      "css": ".ds-shot{position:relative;width:280px;height:160px;background:#a74837}.ds-stamp{position:absolute;left:0;bottom:0;padding:.35rem .65rem;background:#f0efe9;color:#1c1a15;font:600 .72rem var(--sans,'Public Sans',sans-serif);letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-ink",
+      "description": "Sticky card-stock bar; ink underline wipes in on hover and for the section in view; ink CTA at right.",
+      "html": "<nav class=\"ds-nav\"><b>Tegania</b><a href=\"#\">Services</a><a href=\"#\" class=\"on\">Work</a><a href=\"#\">Process</a><a href=\"#\">FAQ</a><a href=\"#\" class=\"ds-cta\">Start a project</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:22px;height:57px;padding:0 16px;background:#f0efe9;border-bottom:1px solid rgba(28,26,21,.14);font-family:var(--sans,'Public Sans',sans-serif);color:#1c1a15}.ds-nav b{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:4px}.ds-nav a{position:relative;color:inherit;text-decoration:none;font-size:15px;padding:.25rem 0}.ds-nav a:not(.ds-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#1c1a15;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(0.22,1,0.36,1)}.ds-nav a:hover::after,.ds-nav a.on::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid #254b65;outline-offset:3px}.ds-cta{margin-left:auto;padding:.5rem .9rem!important;border-radius:6px;background:#1c1a15;color:#f6f4ee!important;font-weight:600}.ds-cta:hover{background:#34322c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paint Chip Card",
+    "overview": "The whole site is a paint chip card from a hardware store: matte off-white card stock, a strip of square solid colour chips, each with a printed name and a code, and a punched hole at the top. The promise behind the metaphor is literal: pick a chip and you get exactly that colour, designed and built by the same person. Every section after the hero reuses the same materials (chips, stock gutters, printed codes, soft card shadows) rather than introducing new ones.\n\nThe density is calm and print-like. Colour is carried only by the four service chips; everything else is card stock and near-black ink. Type is one clean grotesk throughout, set tight and plain, with small printed labels in the manner of a paint-card legend. Controls are ink-black rounded rectangles and plain printed boxes, distinct from the square-cornered chips.\n\nThe world was chosen to refuse the previous cream page, italic serif and orange accent, and the headline-plus-laptop-plus-cards template.",
+    "keyCharacteristics": [
+      "Matte card-stock ground with a white band for the explanatory section and alternate sections.",
+      "Four solid chip colours, one per service, always in the same order and with the same code (TG-01 to TG-04).",
+      "Square chips separated by thin card-stock gaps; rounded corners belong to controls and cards only.",
+      "Soft, negative-spread card shadows; nothing glows, nothing has a hard offset.",
+      "One authored motion moment: the pick."
+    ],
+    "rules": [
+      {
+        "name": "The One Chip, One Service Rule",
+        "body": "Each chip colour means exactly one service, in a fixed order: blue, green, brick, marigold. Use them as a set or to point at their service; never use a chip colour as a generic accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marigold Takes Ink Rule",
+        "body": "Text on marigold is always ink (on-marigold equals ink); light text on marigold fails contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Controls Rule",
+        "body": "Buttons, checked states and numbered markers are ink. Chip colours never fill a call-to-action button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Legend Rule",
+        "body": "Codes (TG-01, P-01) print at the bottom of their chip or tile, after the name, like a paint-card legend. They are never set above a heading as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Upright Rule",
+        "body": "All type is upright. No italics for emphasis, no serif, no gradient-filled text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Resting Card Rule",
+        "body": "Shadows are soft, offset downward and spread negatively. Never a hard offset shadow, never a coloured glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set a new group of like items as chips or tiles on a stock backing with a 6px gap.",
+      "Do keep the chip order and meaning fixed: blue TG-01, green TG-02, brick TG-03, marigold TG-04.",
+      "Do put ink text on marigold and on-chip text on the other three chips.",
+      "Do keep buttons ink, 6px radius and at least 44px tall.",
+      "Do print codes at the bottom of their chip or tile, after the name.",
+      "Do mark every made-up project with the concept stamp.",
+      "Do cut all transitions under prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't put an eyebrow or kicker line above a heading.",
+      "Don't use italic, a serif, or gradient-filled text.",
+      "Don't round the chips, tiles or the footer strip.",
+      "Don't use a chip colour as a generic accent or a button fill.",
+      "Don't add scroll reveals or entrance animation; the pick is the only authored motion.",
+      "Don't show client logos, testimonials, ratings or statistics that do not exist.",
+      "Don't use hard offset shadows or coloured glows."
+    ]
+  }
+}

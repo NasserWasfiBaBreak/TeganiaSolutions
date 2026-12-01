@@ -1,43 +1,20 @@
 /* Tegania Solutions — interactions */
 (() => {
-  // Tells the inline head script that JS is running, so scroll-reveal content may stay hidden until animated in
+  // Tells the inline head script that JS is running (the services accordion collapses only when it is)
   window.__tegania = true;
   document.documentElement.classList.add("js");
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Year ---------- */
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- Reveal on scroll (with sibling stagger) ---------- */
-  const revealEls = $$(".reveal");
-  revealEls.forEach((el) => {
-    const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
-    const i = siblings.indexOf(el);
-    el.style.setProperty("--d", `${Math.min(i, 6) * 0.08}s`);
-  });
-  // Hero content is above the fold: reveal it on load rather than waiting for the observer
-  requestAnimationFrame(() => $$(".hero .reveal").forEach((el) => el.classList.add("is-in")));
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-      }),
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-in"));
-  }
-
   /* ---------- Nav: scrolled state, active link ---------- */
   const nav = $("#nav");
-  // Nav stays visible at all times; it only gains a frosted background once the page is scrolled
+  // Nav stays visible at all times; it only gains a bottom rule once the page is scrolled
   const onScroll = () => {
     nav.classList.toggle("is-scrolled", scrollY > 20);
-    updateProcess();
   };
 
   // Watch every section (hero, FAQ and contact included) so the dot clears when the
@@ -68,51 +45,43 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && setMenu(false));
 
-  /* ---------- Design ↔ Code split ---------- */
-  const split = $("#split");
-  const range = $(".split__range", split);
-  const setPos = (pct) => {
-    pct = Math.max(0, Math.min(100, pct));
-    split.style.setProperty("--pos", `${pct}%`);
-    range.value = Math.round(pct);
+  /* ---------- Paint-chip strip: pick a chip, see what gets built ---------- */
+  const swatch = $(".swatch");
+  const chips = $$(".chip", swatch);
+  const pulledName = $("[data-pulled-name]", swatch);
+  const pulledCode = $("[data-pulled-code]", swatch);
+  const views = $$(".result__view", swatch);
+  const quick = $("#quick-form");
+  const pick = (i) => {
+    const chip = chips[i];
+    swatch.classList.add("is-live"); // slide only once someone picks, never during load or resize
+    swatch.dataset.pick = String(i);
+    chips.forEach((c, n) => c.setAttribute("aria-pressed", String(n === i)));
+    pulledName.textContent = $(".chip__name", chip).textContent;
+    pulledCode.textContent = $(".chip__code", chip).textContent;
+    views.forEach((v, n) => v.classList.toggle("is-on", n === i));
   };
-  range.addEventListener("input", () => setPos(+range.value));
-  range.style.pointerEvents = "none"; // pointer handled below; range stays for keyboard
+  chips.forEach((chip, i) =>
+    chip.addEventListener("click", () => {
+      pick(i);
+      // Picking a chip also ticks that service in the quick-start card
+      const box = $$('input[name="interest"]', quick).find((b) => b.value === chip.dataset.value);
+      if (box) box.checked = true;
+    })
+  );
 
-  let dragging = false;
-  let userTouched = false;
-  const fromEvent = (e) => {
-    const r = split.getBoundingClientRect();
-    setPos(((e.clientX - r.left) / r.width) * 100);
-  };
-  split.addEventListener("pointerdown", (e) => {
-    dragging = true; userTouched = true;
-    split.setPointerCapture(e.pointerId);
-    fromEvent(e);
+  /* ---------- Quick start: carry the picks into the full enquiry ---------- */
+  quick.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = quick.elements.email.value.trim();
+    const picked = $$('input[name="interest"]:checked', quick).map((b) => b.value);
+    const contact = $("#contact-form");
+    $$('input[name="interest"]', contact).forEach((b) => { if (picked.includes(b.value)) b.checked = true; });
+    if (email) contact.elements.email.value = email;
+    $("#contact").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    // Land the visitor on the first field they still need to fill in
+    setTimeout(() => contact.elements.name.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
   });
-  split.addEventListener("pointermove", (e) => {
-    if (dragging) fromEvent(e);
-    else if (finePointer && userTouched) fromEvent(e);
-  });
-  const end = () => { dragging = false; };
-  split.addEventListener("pointerup", end);
-  split.addEventListener("pointercancel", end);
-  split.addEventListener("pointerenter", () => { userTouched = true; });
-
-  // Intro sweep to hint interactivity
-  if (!reduceMotion) {
-    const start = performance.now() + 900;
-    const dur = 2200;
-    const sweep = (t) => {
-      if (userTouched) return;
-      const p = Math.max(0, Math.min(1, (t - start) / dur));
-      // Code covers the left side up to the handle, so 30% leaves 70% showing the finished design: 30 → 48 → 12 → 30
-      const v = 30 + Math.sin(p * Math.PI * 2) * 18 * (1 - p * 0.15);
-      setPos(p >= 1 ? 30 : v);
-      if (p < 1) requestAnimationFrame(sweep);
-    };
-    requestAnimationFrame(sweep);
-  }
 
   /* ---------- Services accordion ---------- */
   $$(".service").forEach((item) => {
@@ -124,22 +93,6 @@
       btn.setAttribute("aria-expanded", String(open));
     });
   });
-
-  /* ---------- Process progress rail ---------- */
-  const process = $(".process");
-  const fill = $(".process__fill");
-  const steps = $$(".step");
-  function updateProcess() {
-    if (!process) return;
-    const r = process.getBoundingClientRect();
-    const mid = innerHeight * 0.55;
-    const pct = Math.max(0, Math.min(1, (mid - r.top) / r.height));
-    fill.style.setProperty("--progress", `${pct * 100}%`);
-    steps.forEach((s) => {
-      const sr = s.getBoundingClientRect();
-      s.classList.toggle("is-active", sr.top < mid);
-    });
-  }
 
   /* ---------- Contact form ---------- */
   const form = $("#contact-form");
@@ -265,6 +218,5 @@
   );
 
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", updateProcess);
   onScroll();
 })();
