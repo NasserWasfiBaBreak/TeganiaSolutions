@@ -1,3 +1,10 @@
 .DS_Store
 .claude/
 deploy/*.zip
+# Old unzipped copy of the site (rebuild deploy/tegania-site.zip instead)
+deploy/tegania-site/
+# Impeccable working files; keep only its settings, design data and briefs
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/design.json
+!.impeccable/surfaces/

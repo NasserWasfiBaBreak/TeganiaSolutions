@@ -1,3 +1,15 @@
 {
-  "buildPath": "comp"
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "public sans fallback",
+        "createdAt": "2026-12-01T06:52:34.881Z",
+        "reason": "Metric-matched local Arial fallback for Public Sans to reduce font-swap layout shift; not a second brand face"
+      }
+    ]
+  }
 }

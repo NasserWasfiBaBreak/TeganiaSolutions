@@ -19,16 +19,16 @@ colors:
 typography:
   display:
     fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(2rem, 7.4vw, 2.9rem)"
-    fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.015em"
+    fontSize: "clamp(2.4rem, 5vw, 4.25rem)"
+    fontWeight: 750
+    lineHeight: 1.02
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(2rem, 4.4vw, 3.1rem)"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.025em"
+    fontSize: "clamp(2rem, 4vw, 3rem)"
+    fontWeight: 750
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(1.35rem, 2.6vw, 1.9rem)"
@@ -114,7 +114,7 @@ components:
 
 **Creative North Star: "The Paint Chip Card"**
 
-The whole site is a paint chip card from a hardware store: matte off-white card stock, a strip of square solid colour chips, each with a printed name and a code, and a punched hole at the top. The promise behind the metaphor is literal: pick a chip and you get exactly that colour, designed and built by the same person. Every section after the hero reuses the same materials (chips, stock gutters, printed codes, soft card shadows) rather than introducing new ones.
+The whole site is a paint chip card from a hardware store: matte off-white card stock, a strip of square solid colour chips, each with a printed name, and a punched hole at the top. The promise behind the metaphor is literal: pick a chip and you get exactly that colour, designed and built by the same person. Every section after the hero reuses the same materials (chips, stock gutters, printed names, soft card shadows) rather than introducing new ones.
 
 The density is calm and print-like. Colour is carried only by the four service chips; everything else is card stock and near-black ink. Type is one clean grotesk throughout, set tight and plain, with small printed labels in the manner of a paint-card legend. Controls are ink-black rounded rectangles and plain printed boxes, distinct from the square-cornered chips.
 
@@ -122,7 +122,7 @@ The world was chosen to refuse the previous cream page, italic serif and orange 
 
 **Key Characteristics:**
 - Matte card-stock ground with a white band for the explanatory section and alternate sections.
-- Four solid chip colours, one per service, always in the same order and with the same code (TG-01 to TG-04).
+- Four solid chip colours, one per service, always in the same order. Colour always means that service, everywhere on the page.
 - Square chips separated by thin card-stock gaps; rounded corners belong to controls and cards only.
 - Soft, negative-spread card shadows; nothing glows, nothing has a hard offset.
 - One authored motion moment: the pick.
@@ -135,10 +135,10 @@ Card stock and near-black ink, with four saturated but earthy chip colours that 
 - **Press Ink** (ink): text, the ink button, checked boxes, numbered markers in "What happens next", focus rings on chips. The only colour for controls.
 
 ### Secondary (the chip set)
-- **Lake Blue** (lake-blue): Logo & Branding, TG-01. Also the global focus outline and text selection.
-- **Forest Green** (forest-green): New Websites, TG-02. Also the form success message.
-- **Brick Red** (brick-red): Booking & Online Stores, TG-03. Also the invalid-field border.
-- **Marigold** (marigold): Care & Growth, TG-04. Always carries ink text, never light text.
+- **Lake Blue** (lake-blue): Logo & Branding. Also the global focus outline and text selection.
+- **Forest Green** (forest-green): New Websites. Also the form success message.
+- **Brick Red** (brick-red): Booking & Online Stores. Also the invalid-field border.
+- **Marigold** (marigold): Care & Growth. Always carries ink text, never light text.
 
 ### Neutral
 - **Card Stock** (card-stock): the page ground, the nav, the face of service rows and promise tiles, and the concept stamp.
@@ -164,25 +164,25 @@ Card stock and near-black ink, with four saturated but earthy chip colours that 
 **Body Font:** Public Sans
 **Label Font:** Public Sans
 
-**Character:** One sober, government-signage grotesk does every job. Hierarchy comes from size, weight 600 and tight negative tracking on headings, never from a second family.
+**Character:** One sober, government-signage grotesk does every job. Hierarchy comes from size and weight steps (750 display and headings, 600–650 titles, 500 labels and links, 400 body) with tight tracking on headings, never from a second family.
 
 ### Hierarchy
-- **Display** (600, fluid on phones and tablets; on desktop 40px on 48px leading at the 1376px comp, scaled with the comp unit): the two-line hero promise, centred.
-- **Headline** (600, tight -0.025em): section headings. The contact heading runs one step larger (clamp(2.2rem, 5vw, 3.6rem), -0.03em).
+- **Display** (750, clamp(2.4rem, 5vw, 4.25rem), -0.035em): the two-line hero promise, centred. Always the largest text on the page; section headings are 750 at clamp(2rem, 4vw, 3rem).
+- **Headline** (750, -0.03em): every section heading, including How it works and Contact, at one size.
 - **Title** (600): service names, project names, and the promise-tile and FAQ question sizes (about 1.15 to 1.2rem) below them.
 - **Body** (400, 17px, 16px under 600px, 1.55 leading): paragraphs held to 34 to 62ch; supporting copy in muted ink.
-- **Label** (600, 0.72rem, +0.06em): printed codes and the concept stamp. Uppercase only on the concept stamp and the timeline badge ("Week 1").
+- **Label** (600, 0.72rem, +0.06em): the concept stamp. Uppercase only on the concept stamp and the timeline badge ("Week 1").
 
 ### Named Rules
-**The Printed Legend Rule.** Codes (TG-01, P-01) print at the bottom of their chip or tile, after the name, like a paint-card legend. They are never set above a heading as a kicker.
+**The Printed Legend Rule.** A chip prints its service name at its foot, like a paint-card legend. No codes, SKUs or kickers above headings: the name is the legend.
 
 **The Upright Rule.** All type is upright. No italics for emphasis, no serif, no gradient-filled text.
 
 ## Layout
 
-Two layout modes. On desktop (1024px and up) the hero reproduces the approved comp: every hero measurement is written in the comp unit `--u`, one pixel of the 1376px comp scaled to the window (capped at 1600px). The swatch strip has its own unit `--s`, which equals `--u` on desktop and on smaller screens scales the 370px-wide strip to fit the viewport (at most 1.15px). Below 1024px the hero stacks: headline, strip, then quick-start card, centred with a 16px gutter.
+One container for everything: `--container` 1120px with a 16px gutter (nav, hero, bands, sections, footer share the same left edge). The hero fills the first screen: a centred headline, then a two-column stage (the strip, 240–300px, beside a result column up to 520px: the framed preview, its caption and the quick-start). Below 860px the stage stacks: strip, preview, quick-start.
 
-Below the hero, content sits in a 1040px container with a 16px side gutter. Sections pad clamp(4.5rem, 10vw, 8rem) vertically and alternate between card stock and the plain white band. Section heads cap at 760px; split heads, the FAQ and contact use two columns that collapse to one at 900px. Groups of like items (service rows, promise tiles, choice chips) are set on a stock backing with a 6px gap, so the gutter itself reads as the card behind the chips. Promises run three across, two at 900px and one at 600px.
+Below the hero, content sits in the same 1120px container with a 16px side gutter. Sections pad clamp(4.5rem, 10vw, 8rem) vertically and alternate between card stock and the plain white band. Section heads cap at 760px; split heads, the FAQ and contact use two columns that collapse to one at 900px. Groups of like items (service rows, promise tiles, choice chips) are set on a stock backing with a 6px gap, so the gutter itself reads as the card behind the chips. Promises run three across, two at 900px and one at 600px.
 
 ## Elevation & Depth
 
@@ -213,7 +213,7 @@ Chips, service swatches, promise tiles, the footer strip and the concept stamp a
 Square solid colour, name above code, both bottom-left in on-chip (ink on marigold). The strip stacks the four chips on stock with 3px comp gaps, under a tab with a punched hole. Hover brightens 8%; focus is a 2px ink outline inset 4px. Chips are toggle buttons with `aria-pressed`.
 
 ### The Pull and the Ghost Slot
-Picking a chip moves the pulled chip (to the left of the strip) and its result (a miniature site, to the right) to that chip's row and recolours the pulled chip. The slot left behind becomes a pale ghost: 55% of its chip colour mixed into stock, with ink text. This is the system's one authored motion: 0.55s on `cubic-bezier(0.22, 1, 0.36, 1)`, with the result's views crossfading in 0.35s. There are no scroll reveals and no entrance animation.
+Chips are multi-select toggles (the visitor's picks). A picked chip slides 28px out of the strip toward the preview, lifts with a soft shadow and shows a filled tick; the preview shows the last chip tapped, framed in that chip's colour, with views crossfading in 0.35s. This is the system's one authored motion: 0.45s on `cubic-bezier(0.22, 1, 0.36, 1)`. There are no scroll reveals and no entrance animation.
 
 ### Cards (quick-start and order card)
 - **Corner Style:** 8px (the desktop quick-start card scales 6px with the comp).
@@ -234,7 +234,7 @@ A field-paper row holding a small vertical colour chip (22 by 30px) in its servi
 The strip opened into rows: each row is a card-stock face on the stock backing, with a full-height swatch of its chip colour at left carrying the code, then the name and lead, tags and a round plus control. Opening grows the panel (0.5s grid-rows transition), fills the control ink and turns the plus to a minus.
 
 ### Promise Tiles
-Card-stock tiles on stock, each with an 8px top bar in a chip colour cycling blue, green, brick, marigold; title, body in muted ink, and the code (P-01) printed at the bottom.
+Plain card-stock tiles on a stock gutter: title in ink, body in muted ink. No colour bars: colour is reserved for services.
 
 ### Concept Stamp
 A square card-stock label, uppercase label type, pinned to the bottom-left of every concept project shot. Concept work never appears without it.
@@ -249,10 +249,10 @@ A 14px band of the four chip colours in order, across the full width, above the 
 
 ### Do:
 - **Do** set a new group of like items as chips or tiles on a stock backing with a 6px gap.
-- **Do** keep the chip order and meaning fixed: blue TG-01, green TG-02, brick TG-03, marigold TG-04.
+- **Do** keep the chip order and meaning fixed: blue Logo & Branding, green New Websites, brick Booking & Online Stores, marigold Care & Growth. Concept projects are framed in the colour of their main service and list the services they use.
 - **Do** put ink text on marigold and on-chip text on the other three chips.
 - **Do** keep buttons ink, 6px radius and at least 44px tall.
-- **Do** print codes at the bottom of their chip or tile, after the name.
+- **Don't** add codes or SKUs; the service name is the label.
 - **Do** mark every made-up project with the concept stamp.
 - **Do** cut all transitions under prefers-reduced-motion.
 
